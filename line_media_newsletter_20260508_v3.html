@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>媒體雙週更新｜2026.05.08</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', '微軟正黑體', 'Microsoft JhengHei', sans-serif;
+    background: #eef2f7;
+    color: #1a1a1a;
+    line-height: 1.6;
+  }
+  .email-wrapper {
+    max-width: 660px;
+    margin: 32px auto;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(43,79,174,0.10);
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #7ab3e8 0%, #2B4FAE 60%, #1a3580 100%);
+    padding: 26px 36px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header-label { font-size: 20px; font-weight: 700; color: #fff; letter-spacing: 0.02em; }
+  .header-date { font-size: 12px; color: rgba(255,255,255,0.65); text-align: right; }
+
+  /* Body */
+  .body { padding: 24px 32px 36px; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #eef4ff 0%, #ddeafb 100%);
+    border-left: 3px solid #2B4FAE;
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    margin-bottom: 28px;
+  }
+  .hero-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #2B4FAE; margin-bottom: 5px; }
+  .hero-text { font-size: 14px; color: #1a2a5e; line-height: 1.65; font-weight: 500; }
+
+  /* Block section title */
+  .block-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 24px 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e8f8;
+  }
+  .block-title:first-of-type { margin-top: 0; }
+  .block-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 900; color: white; flex-shrink: 0;
+  }
+  .icon-flash { background: linear-gradient(135deg, #e05c1a, #c0392b); }
+  .icon-oa    { background: #06C755; }
+  .icon-lap   { background: #2B4FAE; }
+  .icon-today { background: #8B2FC9; }
+  .icon-sticker { background: #e8a000; }
+  .block-name { font-size: 16px; font-weight: 700; color: #1a2a5e; }
+  .block-sub  { font-size: 11px; color: #7a9acc; margin-left: auto; }
+
+  /* Accordion */
+  .accordion { margin-bottom: 7px; border-radius: 10px; overflow: hidden; border: 1px solid #e4ecf8; }
+  .acc-header {
+    display: flex; align-items: center; gap: 9px;
+    padding: 12px 14px; background: #f7faff;
+    cursor: pointer; user-select: none; transition: background 0.2s;
+  }
+  .acc-header:hover { background: #eef4ff; }
+  .acc-title-text { font-size: 13px; font-weight: 600; color: #1a2a5e; flex: 1; }
+  .acc-arrow {
+    margin-left: 4px; width: 20px; height: 20px; border-radius: 50%;
+    background: #e0e8f8; display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: #2B4FAE; flex-shrink: 0;
+    transition: transform 0.25s, background 0.2s;
+  }
+  .accordion.open .acc-arrow { transform: rotate(180deg); background: #2B4FAE; color: #fff; }
+  .accordion.open .acc-header { background: #eef4ff; }
+  .acc-body { max-height: 0; overflow: hidden; transition: max-height 0.38s ease; background: #fff; }
+  .accordion.open .acc-body { max-height: 5000px; }
+  .acc-body-inner { padding: 14px 14px 16px; }
+
+  /* Badges */
+  .badge {
+    font-size: 10px; font-weight: 700; padding: 2px 8px;
+    border-radius: 20px; letter-spacing: 0.04em; white-space: nowrap; flex-shrink: 0;
+  }
+  .b-green  { background: #e2f7ea; color: #077b3a; }
+  .b-blue   { background: #ddeafb; color: #1a5fb4; }
+  .b-orange { background: #fff3e0; color: #bf6000; }
+  .b-purple { background: #f0e8fd; color: #6a0dad; }
+  .b-red    { background: #fdecea; color: #b71c1c; }
+  .b-gray   { background: #f0f0f0; color: #555; }
+  .b-yellow { background: #fff8dc; color: #8a6000; }
+
+  /* Cards */
+  .card { background: #f8faff; border: 1px solid #e4ecf8; border-radius: 8px; padding: 12px 14px; margin-bottom: 8px; }
+  .card:last-child { margin-bottom: 0; }
+  .card-label { font-size: 10px; font-weight: 700; color: #7a9acc; text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 5px; }
+  .card-body { font-size: 13px; color: #333; line-height: 1.65; }
+  .card-body strong { color: #1a2a5e; }
+
+  .insight {
+    font-size: 12px; color: #1a5fb4; background: #eef4ff;
+    border-top: 1px solid #c8dcf8; margin: 10px -14px -12px;
+    padding: 8px 14px 10px; border-radius: 0 0 8px 8px; line-height: 1.55;
+  }
+  .warn {
+    font-size: 12px; color: #b71c1c; background: #fff5f5;
+    border-top: 1px solid #ffd0d0; margin: 10px -14px -12px;
+    padding: 8px 14px 10px; border-radius: 0 0 8px 8px; line-height: 1.55;
+  }
+
+  /* Sales Kit button */
+  .sk-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: linear-gradient(135deg, #4a7fd4, #2B4FAE);
+    color: #fff !important; text-decoration: none;
+    font-size: 11.5px; font-weight: 700; padding: 6px 14px;
+    border-radius: 6px; margin-top: 10px;
+  }
+  .sk-btn-green {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: linear-gradient(135deg, #2ecc71, #06C755);
+    color: #fff !important; text-decoration: none;
+    font-size: 11.5px; font-weight: 700; padding: 6px 14px;
+    border-radius: 6px; margin-top: 10px;
+  }
+
+  /* Kit list */
+  .kit-list { margin-top: 8px; }
+  .kit-item {
+    font-size: 12.5px; color: #444; padding: 5px 0;
+    border-bottom: 1px solid #eef0f8;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .kit-item:last-child { border-bottom: none; }
+  .kit-dot { width: 5px; height: 5px; border-radius: 50%; background: #2B4FAE; flex-shrink: 0; }
+  .kit-link { margin-left: auto; font-size: 11px; color: #2B4FAE; text-decoration: none; font-weight: 600; white-space: nowrap; }
+
+  /* Promo grid */
+  .promo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+  .promo-card { background: #fff; border: 1px solid #e4ecf8; border-radius: 7px; padding: 9px 11px; }
+  .promo-card.full { grid-column: span 2; }
+  .promo-tag { font-size: 10px; color: #7a9acc; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
+  .promo-name { font-size: 12px; font-weight: 600; color: #1a2a5e; line-height: 1.45; }
+
+  /* Images */
+  .section-img { width: 100%; border-radius: 7px; margin-top: 10px; display: block; }
+  .section-img + .section-img { margin-top: 6px; }
+
+  /* Notice */
+  .notice { background: #fffbec; border: 1px solid #ffe58a; border-radius: 8px; padding: 11px 13px; margin-top: 8px; font-size: 12.5px; color: #5a4000; line-height: 1.6; }
+  .notice-title { font-weight: 700; color: #bf6000; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+
+  /* Event box */
+  .event-box {
+    background: linear-gradient(135deg, #f5eeff 0%, #ede0fd 100%);
+    border: 1px solid #d4b8f8; border-radius: 8px; padding: 13px 14px; margin-bottom: 8px;
+  }
+  .event-date { font-size: 10.5px; font-weight: 700; color: #6a0dad; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 3px; }
+  .event-title { font-size: 14px; font-weight: 700; color: #3a006f; margin-bottom: 5px; }
+  .event-body { font-size: 12.5px; color: #444; line-height: 1.6; }
+
+  /* Flash event box */
+  .flash-box {
+    background: linear-gradient(135deg, #fff5f0, #ffe8e0);
+    border: 1px solid #ffb89a; border-radius: 8px; padding: 13px 14px; margin-bottom: 8px;
+  }
+  .flash-title { font-size: 13px; font-weight: 700; color: #c0392b; margin-bottom: 4px; }
+  .flash-body { font-size: 12.5px; color: #444; line-height: 1.6; }
+
+  /* Footer */
+  .footer {
+    background: linear-gradient(135deg, #eef4ff 0%, #ddeafb 100%);
+    border-top: 1px solid #c8dcf8; padding: 16px 32px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .footer-text { font-size: 11.5px; color: #5a7ab4; line-height: 1.6; }
+  .footer-link { font-size: 12px; color: #2B4FAE; font-weight: 700; text-decoration: none; white-space: nowrap; }
+
+  @media (max-width: 580px) {
+    .email-wrapper { margin: 0; border-radius: 0; }
+    .body, .header, .footer { padding-left: 16px; padding-right: 16px; }
+    .promo-grid { grid-template-columns: 1fr; }
+    .promo-card.full { grid-column: span 1; }
+    .footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="email-wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-label">媒體雙週更新</div>
+    <div class="header-date">2026.05.08</div>
+  </div>
+
+  <div class="body">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-label">🔥 本期最重要一件事</div>
+      <div class="hero-text">本期同步釋出 7 項限時優惠專案、LAP 首次導入真實發票數據、OA 命名規範全面鬆綁——更新幅度為近期最大，建議提案前完整閱讀。</div>
+    </div>
+
+    <!-- ════════════════════════════
+         區塊一：限時
+    ════════════════════════════ -->
+    <div class="block-title">
+      <div class="block-icon icon-flash">⚡</div>
+      <div class="block-name">限時</div>
+      <div class="block-sub">共 7 項，請留意截止時間</div>
+    </div>
+
+    <!-- 1. LBN -->
+    <div class="accordion" onclick="toggle(this)">
+      <div class="acc-header">
+        <span class="badge b-red">LBN</span>
+        <span class="acc-title-text">LINE Beacon Network Sales Kit 更新</span>
+        <span class="badge b-orange">至 2026/06/30</span>
+        <div class="acc-arrow">▾</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <div class="card">
+          <div class="card-label">什麼更新</div>
+          <div class="card-body">LBN Sales Kit 新增 Q2 快閃及 Q3 優惠方案：</div>
+          <div class="promo-grid">
+            <div class="promo-card">
+              <div class="promo-tag">Q2 快閃</div>
+              <div class="promo-name">頭版 MVP 電腦版 + LBN 限時贈送優惠</div>
+            </div>
+            <div class="promo-card">
+              <div class="promo-tag">Q2 快閃</div>
+              <div class="promo-name">LBN 單檔快閃 <strong style="color:#b71c1c;">7 折</strong>（台北捷運、人潮商圈）</div>
+            </div>
+            <div class="promo-card full">
+              <div class="promo-tag">Q3 季度</div>
+              <div class="promo-name">頭版 MVP 手機版 + LBN O2O 聯賣｜原價 $86–90 萬 → <strong style="color:#077b3a;">優惠 $80 萬</strong></div>
+            </div>
+          </div>
+          <div class="warn">⚠️ 優惠不可重疊，Q2 須 6/30 前完成，Q3 須 9/30 前簽回並執行完畢</div>
+        </div>
+        <div class="card">
+          <div class="card-label">進一步了解</div>
+          <div class="card-body">LBN O2O 組合適合有線下門市客戶，線下觸達 + 線上再行銷完整串聯，是新客切入好方案。</div>
+          <div class="insight">💡 行動建議：提案時可主打線下場域 + 線上循環的差異化組合</div>
+        </div>
+        <img src="https://lh3.googleusercontent.com/d/1czUIMjeE-B9yCklFk1otdmng3XOeSPil" alt="LBN Q2 快閃優惠" class="section-img">
+        <img src="https://lh3.googleusercontent.com/d/1dY8E-FNkTV-1945OvBV3HCNORE5xoFjf" alt="LBN Q3 優惠" class="section-img">
+        <a href="https://workers-hub.box.com/s/bjrnrmpa2cnwm128unh09guzodu2asab" class="sk-btn" target="_blank">📎 查看 LBN Sales Kit</a>
+      </div></div>
+    </div>
+
+    <!-- 2. LINE POINTS Ads -->
+    <div class="accordion" onclick="toggle(this)">
+      <div class="acc-header">
+        <span class="badge b-red">POINTS Ads</span>
+        <span class="acc-title-text">LINE POINTS Ads 限時方案</span>
+        <span class="badge b-orange">母親節至 05/11</span>
+        <div class="acc-arrow">▾</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <div class="card">
+          <div class="card-label">本期上架方案</div>
+          <div class="card-body">
+            <strong>母親節專案</strong>（銷售至 2026/05/11）<br>
+            <strong>618 購物專案</strong>（銷售至 2026/06/19）<br>
+            <strong>暑假特輯</strong>（銷售至 2026/08/31）
+          </div>
+          <div class="warn">⚠️ 母親節方案銷售截止在即，有需求請今日內確認</div>
+        </div>
+        <img src="https://lh3.googleusercontent.com/d/1WzgdcoPeof-aYGPyY29imB9yd7owiKtt" alt="POINTS Ads 限時方案-1" class="section-img">
+        <img src="https://lh3.googleusercontent.com/d/1DJvVfhjbDQYFBPJfZaIpyw2IFH3kXfQb" alt="POINTS Ads 限時方案-2" class="section-img">
+      </div></div>
+    </div>
+
+    <!-- 3. KKBOX 風雲榜 -->
+    <div class="accordion" onclick="toggle(this)">
+      <div class="acc-header">
+        <span class="badge b-red">TODAY</span>
+        <span class="acc-title-text">LINE TODAY × KKBOX 風雲榜專案</span>
+        <span class="badge b-orange">銷售至 06/04</span>
+        <div class="acc-arrow">▾</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <div class="event-box">
+          <div class="event-date">📅 2026 / 06 / 13（六）台北小巨蛋</div>
+          <div class="event-title">KKBOX 第 21 屆風雲榜演唱會</div>
+          <div class="event-body">超過 20 組表演嘉賓，LINE TODAY 直播影音廣告位限量 <strong>2 席</strong>，<strong>專案售價 $30 萬</strong>（含 7 個版位）。</div>
+        </div>
+        <img src="https://lh3.googleusercontent.com/d/1xjAOdoocOFEcHnQ8-s2qixPl1pEfutm_" alt="KKBOX 風雲榜嘉賓" class="section-img">
+        <div class="card" style="margin-top:10px;">
+          <div class="card-label">銷售時程（請嚴格遵守）</div>
+          <div class="card-body">
+            <strong>年約客戶（優先）：</strong>2026/05/05（二）14:00 起，至 05/06（三）13:59 止<br><br>
+            <strong>一般客戶：</strong>2026/05/06（三）14:00 起，回簽須於 14:01 之後
+          </div>
+          <div class="warn">⚠️ 以系統回簽時間決定購買資格，銷售期限為 2026/06/04</div>
+        </div>
+        <img src="https://lh3.googleusercontent.com/d/11JAhE7R64NwOSNHjV9azETaq0i58OIXE" alt="KKBOX 風雲榜廣告方案" class="section-img">
+        <div class="notice" style="margin-top:10px;">
+          <div class="notice-title">🚫 排除產業（出單前確認）</div>
+          Spotify、Apple Music、iTunes、Mymusic、friDay Music，及電信、航空、3C 手機家電、美妝、罐裝水、行動支付。詳見 Sales Kit <strong>P.13</strong>。
+        </div>
+        <a href="https://workers-hub.box.com/s/kh2qaguuzdxp9bn8wuq0k58des9m6wvr" class="sk-btn" target="_blank">📎 查看 KKBOX 風雲榜 Sales Kit</a>
+      </div></div>
+    </div>
+
+    <!-- 4. NBA -->
+    <div class="accordion" onclick="toggle(this)">
+      <div class="acc-header">
+        <span class="badge b-red">TODAY</span>
+        <span class="acc-title-text">25–26 NBA 東西冠／冠軍賽廣告專案</span>
+        <span class="badge b-red">截止今日 05/08</span>
+        <div class="acc-arrow">▾</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <div class="card">
+          <div class="card-label">什麼更新</div>
+          <div class="card-body">NBA 東西冠及總冠軍賽廣告專案，銷售截止至 <strong>2026/05/08</strong>。</div>
+          <div class="warn">⚠️ 銷售截止日為今日，如有需求請立即聯繫 LINE 業務</div>
+        </div>
+        <img src="https://lh3.googleusercontent.com/d/14KYhmTY4K0did4o6l4umBEIOE7l617LD" alt="NBA 東西冠廣告專案" class="section-img">
+      </div></div>
+    </div>
+
+    <!-- 5. 金曲獎 -->
+    <div class="accordion" onclick="toggle(this)">
+      <div class="acc-header">
+        <span class="badge b-red">TODAY</span>
+        <span class="acc-title-text">2026 金曲獎廣告專案</span>
+        <span class="badge b-orange">銷售至 06/16</span>
+        <div class="acc-arrow">▾</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <div class="card">
+          <div class="card-label">什麼更新</div>
+          <div class="card-body">2026 金曲獎廣告專案正式上線，銷售截止至 <strong>2026/06/16</strong>。</div>
+          <div class="insight">💡 音樂、娛樂、消費品客戶可搭檔金曲獎，觸及高黏著度音樂愛好者族群</div>
+        </div>
+        <img src="https://lh3.googleusercontent.com/d/1Lhb5ky4WZdgne00m-Xn3joZMz2KgY07w" alt="金曲獎廣告專案-1" class="section-img">
+        <img src="https://lh3.googleusercontent.com/d/1n1QdX3nmlm3ATVfnMbiAgEPKJPB7J-UB" alt="金曲獎廣告專案-2" class="section-img">
+      </div></div>
+    </div>
+
+    <!-- 6. Display Q2/Q3 優惠 -->
+    <div class="accordion" onclick="toggle(this)">
+      <div class="acc-header">
+        <span class="badge b-red">TODAY</span>
+        <span class="acc-title-text">Display 產品更新 2026 Q2 快閃 &amp; Q3 季度優惠</span>
+        <span class="badge b-orange">Q2 至 06/30</span>
+        <div class="acc-arrow">▾</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <div class="card">
+          <div class="card-label">Q2 快閃新增（至 2026/06/30）</div>
+          <div class="card-body">
+            • 頭版 MVP 手機版 CPD & CPM 滿額贈優惠<br>
+            • 頭版 MVP 電腦版 + LBN 限時贈送優惠<br>
+            • 電腦版社群廣告 Q2 限定單檔加購優惠<br>
+            • TODAY 焦點雙霸：焦點大看板日檔 + Masthead 保證 300 萬曝光，<strong style="color:#b71c1c;">優惠價 $35 萬</strong><br>
+            • LBN 單檔快閃優惠 <strong style="color:#b71c1c;">7 折</strong>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-label">Q3 季度新增（至 2026/09/30）</div>
+          <div class="card-body">
+            • TODAY Vision Box Ad 新客優惠 <strong style="color:#077b3a;">75 折</strong><br>
+            • TODAY Vision Box Ad 新品延燒期優惠 <strong style="color:#077b3a;">8 折</strong><br>
+            • 頭版 MVP 手機版 + LBN O2O 聯賣優惠
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-label">進一步了解</div>
+          <div class="card-body">自 7/1 起「TODAY 焦點大看板日+夜合購」方案刪除，提案請確認使用正確方案。</div>
+          <div class="warn">⚠️ 優惠不可重疊，僅能擇一使用。「Billboard Video 保證觀看試賣優惠」亦不可與任一優惠併用</div>
+        </div>
+        <a href="https://workers-hub.box.com/s/1p2b7br8g0gcyxc715v15i7xen4uxa8c" class="sk-btn" target="_blank">📎 查看 Display Q2/Q3 優惠 Sales Kit</a>
+      </div></div>
+    </div>
+
+    <!-- 7. 中華職棒 -->
+    <div class="accordion" onclick="toggle(this)">
+      <div class="acc-header">
+        <span class="badge b-red">TODAY</span>
+        <span class="acc-title-text">2026 中華職棒暨明星對抗賽投票活動廣告專案</span>
+        <span class="badge b-orange">投票 05/26–06/15</span>
+        <div class="acc-arrow">▾</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <div class="flash-box">
+          <div class="flash-title">🔴 LINE TODAY 獨家投票入口！</div>
+          <div class="flash-body">中華職棒明星賽投票 2025 年突破 <strong>2000 萬票</strong>！2026 投票時間 5/26 ～ 6/15，網路投票入口只在 LINE TODAY 獨家進行。</div>
+        </div>
+        <div class="card">
+          <div class="card-label">銷售時程</div>
+          <div class="card-body">
+            <strong>年約客戶（優先）：</strong>2026/05/07（四）14:00 起，至 05/08（五）13:59 止<br><br>
+            <strong>一般客戶：</strong>2026/05/08（五）14:00 起，回簽須於 14:01 之後
+          </div>
+          <div class="warn">⚠️ 以系統回簽時間決定購買資格，請務必讓客戶知悉注意事項及廣告規格</div>
+        </div>
+        <div class="card">
+          <div class="card-label">專案期間主題日亮點（5/26–6/17）</div>
+          <div class="card-body">
+            韓團、韓國啦啦隊、日本知名 IP、日本球團，多元話題全集中！<br><br>
+            🟡 <strong>富邦悍將</strong> 5/30–5/31｜G!POP 流行音樂節<br>
+            🔴 <strong>味全龍</strong> 5/26–5/27｜DRAGON × LG TWINS<br>
+            🦁 <strong>統一獅</strong> 6/6–6/7｜統一獅 × 三麗鷗<br>
+            ⚾ <strong>中信兄弟</strong> 6/13–6/14｜讀賣巨人聯名
+          </div>
+          <div class="insight">💡 行動建議：運動、飲料、便利商店、娛樂、3C 客戶可搭配主題日時程提案，票選熱潮帶動高曝光</div>
+        </div>
+        <img src="https://lh3.googleusercontent.com/d/1wChUTcn1_lgDmKSLoGGhqcLwG9e9PQfV" alt="中華職棒廣告專案-1" class="section-img">
+        <img src="https://lh3.googleusercontent.com/d/10mkKTZJD0lTDL3FMAOy3cjnNFNb0DWkf" alt="中華職棒廣告專案-2" class="section-img">
+        <a href="https://workers-hub.box.com/s/i0xpa8zvy6lfd5uxa3j74zrx2scqse58" class="sk-btn" target="_blank">📎 查看中華職棒廣告專案 Sales Kit</a>
+      </div></div>
+    </div>
+
+    <!-- ════════════════════════════
+         區塊二：OA
+    ════════════════════════════ -->
+    <div class="block-title">
+      <div class="block-icon icon-oa">OA</div>
+      <div class="block-name">OA</div>
+    </div>
+
+    <!-- OA Plus AI 對話幫手 -->
+    <div class="accordion" onclick="toggle(this)">
+      <div class="acc-header">
+        <span class="badge b-green">OA Plus</span>
+        <span class="acc-title-text">OA Plus AI 對話幫手｜測試計劃報名公告</span>
+        <span class="badge b-blue">測試計劃</span>
+        <div class="acc-arrow">▾</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <div class="card">
+          <div class="card-label">什麼更新</div>
+          <div class="card-body">OA Plus（中/高用量）新增 <strong>AI 對話幫手</strong>，不需寫程式即可啟用。商家上傳 FAQ、商品目錄後，AI 自動生成常見問答並 24/7 自動回覆。支援零售、餐飲、美業等產業專屬模板，可設定語氣與關鍵字。</div>
+        </div>
+        <div class="card">
+          <div class="card-label">進一步了解</div>
+          <div class="card-body">中小型客戶常抱怨客服人力不足，此功能「無需開發、即開即用」，是客服自動化的直接解法。</div>
+          <div class="insight">💡 行動建議：針對有 OA Plus 中/高用量客戶，可主動介紹，提升黏著度與滿意度</div>
+        </div>
+        <img src="https://lh3.googleusercontent.com/d/1KKUqKmuvJA57kFhxfkTYF_zLCuRArPf4" alt="OA Plus AI 對話幫手" class="section-img">
+      </div></div>
+    </div>
+
+    <!-- 認證帳號命名規範 -->
+    <div class="accordion" onclick="toggle(this)">
+      <div class="acc-header">
+        <span class="badge b-green">OA</span>
+        <span class="acc-title-text">認證帳號｜命名規範調整</span>
+        <span class="badge b-orange">內容更新</span>
+        <div class="acc-arrow">▾</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <div class="card">
+          <div class="card-label">什麼更新</div>
+          <div class="card-body">認證帳號命名從「嚴格比對」改為<strong>「多元彈性化」</strong>，同一公司主體下可設立多個不同名稱帳號（如：LINE 教育方案、LINE TW 再 LINE 一下）。禁止 Emoji 與特殊符號規範維持不變。</div>
+        </div>
+        <div class="card">
+          <div class="card-label">進一步了解</div>
+          <div class="card-body">過去命名限制無法分眾，現在可依產品線或客群設立多帳號，精準分眾溝通。</div>
+          <div class="insight">💡 行動建議：大型品牌客戶（金融、零售）可評估是否拆分帳號，強化分眾行銷</div>
+        </div>
+        <img src="https://lh3.googleusercontent.com/d/1IGZOM_UV8PObcYiyLR1qiCvWU57hFTR2" alt="命名規範調整-1" class="section-img">
+        <img src="https://lh3.googleusercontent.com/d/1D34S75Bl30HW2t7FB6PAvF8Xk3qxvzEt" alt="命名規範調整-2" class="section-img">
+        <a href="https://tw.linebiz.com/column/line-lac-id-0418/" class="sk-btn" target="_blank">📎 查看完整規範說明</a>
+      </div></div>
+    </div>
+
+    <!-- ════════════════════════════
+         區塊三：LAP
+    ════════════════════════════ -->
+    <div class="block-title">
+      <div class="block-icon icon-lap">LAP</div>
+      <div class="block-name">LAP</div>
+    </div>
+
+    <!-- DMP 發票怪獸 -->
+    <div class="accordion" onclick="toggle(this)">
+      <div class="acc-header">
+        <span class="badge b-blue">LAP</span>
+        <span class="acc-title-text">DMP 發票怪獸 Persona 正式上線</span>
+        <span class="badge b-blue">新上線</span>
+        <div class="acc-arrow">▾</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <div class="card">
+          <div class="card-label">什麼更新</div>
+          <div class="card-body">LAP 首次導入外部數據！與「發票怪獸」合作，引入 <strong>350 萬+ 會員</strong>真實消費發票資料，2026/04/30 起新增 9 個受眾標籤：<br><br>
+            汽車保養消費者、綠能智駕族、日系品牌消費者、居家料理愛好者、3C 科技產品消費者、娛樂體驗消費者、百貨公司愛好者、精品消費者、品牌美食愛好者
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-label">進一步了解</div>
+          <div class="card-body">有別於興趣推估，這是<strong>真實消費行為數據</strong>。汽車、3C、精品、美食客戶可主打「實際購買紀錄」鎖定，差異化說服力大幅提升。</div>
+          <div class="insight">💡 行動建議：汽車、精品、百貨客戶提案，強調「發票數據 = 真實消費者」的核心優勢</div>
+        </div>
+        <a href="https://workers-hub.box.com/s/2h028gzcc7e33jkn3gb0g94xjiajz6jz" class="sk-btn" target="_blank">📎 查看 LAP Media Guide</a>
+      </div></div>
+    </div>
+
+    <!-- LAP Q1 成效 -->
+    <div class="accordion" onclick="toggle(this)">
+      <div class="acc-header">
+        <span class="badge b-blue">LAP</span>
+        <span class="acc-title-text">2026 Q1 各產業平均成效數據</span>
+        <span class="badge b-gray">分析數據</span>
+        <div class="acc-arrow">▾</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <div class="card">
+          <div class="card-label">什麼更新</div>
+          <div class="card-body">LINE 釋出 2026 Q1 各產業 LAP 廣告平均成效數據，涵蓋 CPM、CPC、CTR 等關鍵指標，可作為提案 benchmark 參考。</div>
+          <div class="insight">💡 行動建議：提案設定預期成效時搭配此數據，避免客戶預期落差。注意：因競價狀況不同，數字僅供參考</div>
+        </div>
+        <img src="https://lh3.googleusercontent.com/d/1iz7oW2arqvZ_vHQGsFNTFZHMJ8TgAPMa" alt="LAP 2026 Q1 成效" class="section-img">
+      </div></div>
+    </div>
+
+    <!-- LAP Playbook 汽車金融房地產 -->
+    <div class="accordion" onclick="toggle(this)">
+      <div class="acc-header">
+        <span class="badge b-blue">LAP</span>
+        <span class="acc-title-text">LAP Persona Playbook｜房地產、金融、汽車產業</span>
+        <span class="badge b-gray">分析數據</span>
+        <div class="acc-arrow">▾</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <div class="card">
+          <div class="card-label">什麼更新</div>
+          <div class="card-body">提供三大產業「高 CTR × 低 CPC」Persona 推薦清單及 Top 30 榜單，統計區間 2025 全年度：<br><br>
+            汽車業「進口汽車品牌討論」受眾：CTR 優於均值 <strong>37%</strong>、CPC 低 <strong>33%</strong><br>
+            金融業「房地產興趣受眾」：CTR 優 <strong>96%</strong>、CPC 低 <strong>17%</strong>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-label">進一步了解</div>
+          <div class="card-body">高涉入決策型客戶最需要數據佐證，Playbook 中有具體 A/B 策略方案，可直接用於提案。</div>
+          <div class="insight">💡 行動建議：汽車、金融、房地產提案前，先看 Persona 推薦清單找出最適配置</div>
+        </div>
+        <img src="https://lh3.googleusercontent.com/d/1hFxdR2E39OnJW4DDFzE5vfpCUCUzvH0M" alt="LAP Playbook-1" class="section-img">
+        <img src="https://lh3.googleusercontent.com/d/16_M0E64szvtdc5pnTbismyCQsgwSGMtk" alt="LAP Playbook-2" class="section-img">
+        <img src="https://lh3.googleusercontent.com/d/1f4GglM4CVW362FLxcUdohcfd5Y9Slhxf" alt="LAP Playbook-3" class="section-img">
+      </div></div>
+    </div>
+
+    <!-- LAP Playbook 綜合型電商 -->
+    <div class="accordion" onclick="toggle(this)">
+      <div class="acc-header">
+        <span class="badge b-blue">LAP</span>
+        <span class="acc-title-text">LAP Persona Playbook｜綜合型電商篇</span>
+        <span class="badge b-gray">分析數據</span>
+        <div class="acc-arrow">▾</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <div class="card">
+          <div class="card-label">什麼更新</div>
+          <div class="card-body">釋出<strong>綜合型電商</strong>產業 LAP Playbook，統計區間 2025 全年度，包含受眾策略、版位建議、出價方式，同步提供 Top 30 高效 Persona 清單。</div>
+        </div>
+        <div class="card">
+          <div class="card-label">進一步了解</div>
+          <div class="card-body">電商客戶是 LAP 核心客群，全年度數據支撐提案，可直接引用同業 benchmark 提升說服力。</div>
+          <div class="insight">💡 行動建議：電商客戶提案前先讀 Playbook，Top 30 Persona 可直接套用</div>
+        </div>
+        <img src="https://lh3.googleusercontent.com/d/11SyzMB8MdRjkXMuS47mDZsXOD5oPsbiw" alt="LAP Playbook 綜合型電商" class="section-img">
+        <a href="https://workers-hub.box.com/s/z7crpwr95ihkevnrtded638aqn32xufs" class="sk-btn" target="_blank">📎 查看綜合型電商 Playbook</a>
+      </div></div>
+    </div>
+
+    <!-- ════════════════════════════
+         區塊四：TODAY
+    ════════════════════════════ -->
+    <div class="block-title">
+      <div class="block-icon icon-today">T</div>
+      <div class="block-name">TODAY</div>
+    </div>
+
+    <!-- Vision Box Ad -->
+    <div class="accordion" onclick="toggle(this)">
+      <div class="acc-header">
+        <span class="badge b-purple">TODAY</span>
+        <span class="acc-title-text">Vision Box Ad Sales Kit 更新</span>
+        <span class="badge b-orange">內容更新</span>
+        <div class="acc-arrow">▾</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <div class="card">
+          <div class="card-label">什麼更新</div>
+          <div class="card-body">LINE TODAY Vision Box Ad Sales Kit 新增最新成功案例，提供更多產業實戰參考。</div>
+          <div class="insight">💡 行動建議：對有影音廣告需求的客戶提案時，可引用新版案例增強說服力</div>
+        </div>
+        <img src="https://lh3.googleusercontent.com/d/1A-kQeNRLOU2FWsv1LwrTdCS1_YGZHgUj" alt="Vision Box Ad 案例更新" class="section-img">
+        <a href="https://workers-hub.box.com/s/55gho0v65menotbbntvcqhfsaz4v2swf" class="sk-btn" target="_blank">📎 查看 Vision Box Ad Sales Kit</a>
+      </div></div>
+    </div>
+
+    <!-- LINE TODAY 各版位 Sales Kit 更新 -->
+    <div class="accordion" onclick="toggle(this)">
+      <div class="acc-header">
+        <span class="badge b-purple">TODAY</span>
+        <span class="acc-title-text">LINE TODAY 各版位 Sales Kit 更新</span>
+        <span class="badge b-orange">內容更新</span>
+        <div class="acc-arrow">▾</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <div class="card">
+          <div class="card-label">什麼更新</div>
+          <div class="card-body">因應 Q2～Q3 優惠上線及 TODAY 首頁改版計劃，以下版位 Sales Kit <strong>全面更版</strong>，提案前請確認已使用最新版：</div>
+          <div class="kit-list">
+            <div class="kit-item"><span class="kit-dot"></span>LINE 頭版 MVP 廣告<a class="kit-link" href="https://workers-hub.box.com/s/164nn58qxhz7oms4do0wu8dsqz60z34f" target="_blank">↓ 下載</a></div>
+            <div class="kit-item"><span class="kit-dot"></span>LINE 頭版 MVP 全螢主打星<a class="kit-link" href="https://workers-hub.box.com/s/256kmna2f5v08elvszi4odv9rxx0wg11" target="_blank">↓ 下載</a></div>
+            <div class="kit-item"><span class="kit-dot"></span>LINE TODAY Masthead Ad<a class="kit-link" href="https://workers-hub.box.com/s/xyh9ttgp4xnfj0t1cjd75ovz13km149o" target="_blank">↓ 下載</a></div>
+            <div class="kit-item"><span class="kit-dot"></span>LINE TODAY Billboard<a class="kit-link" href="https://workers-hub.box.com/s/3xkxk12nfti7izgqh25pla7gtk3tc23l" target="_blank">↓ 下載</a></div>
+            <div class="kit-item"><span class="kit-dot"></span>LINE TODAY 焦點大看板<a class="kit-link" href="https://workers-hub.box.com/s/lwnk5zr3y95zbpd1mpfv17p5ua6whegk" target="_blank">↓ 下載</a></div>
+            <div class="kit-item"><span class="kit-dot"></span>LINE TODAY 官方帳號推播訊息 OAP<a class="kit-link" href="https://workers-hub.box.com/s/zt2jfltyfyc2gah6zi5hzzef2cuzqlu3" target="_blank">↓ 下載</a></div>
+            <div class="kit-item"><span class="kit-dot"></span>LINE TODAY Vision Box Ad<a class="kit-link" href="https://workers-hub.box.com/s/55gho0v65menotbbntvcqhfsaz4v2swf" target="_blank">↓ 下載</a></div>
+            <div class="kit-item"><span class="kit-dot"></span>LINE TODAY Backdrop Ad<a class="kit-link" href="https://workers-hub.box.com/s/epvxq5hjdrbys4kvtduyti6tdo55qmxh" target="_blank">↓ 下載</a></div>
+            <div class="kit-item"><span class="kit-dot"></span>LINE TODAY Scroller Ad<a class="kit-link" href="https://workers-hub.box.com/s/wn3xnzjkv1je813q3wkg8jjingxj2zl4" target="_blank">↓ 下載</a></div>
+            <div class="kit-item"><span class="kit-dot"></span>LINE TODAY In-read Ad<a class="kit-link" href="https://workers-hub.box.com/s/48xk3ws3m1dyrqpsamo4m5iingma1uyz" target="_blank">↓ 下載</a></div>
+            <div class="kit-item"><span class="kit-dot"></span>LINE TODAY Preroll 廣告<a class="kit-link" href="https://workers-hub.box.com/s/15nll8q2i88z8piev8ode5qxwjy7eb8v" target="_blank">↓ 下載</a></div>
+          </div>
+          <div class="warn">⚠️ TODAY 首頁改版後版位規格有異動，請立即更換舊版 Kit，避免客戶誤解</div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- ════════════════════════════
+         區塊五：貼圖
+    ════════════════════════════ -->
+    <div class="block-title">
+      <div class="block-icon icon-sticker">貼</div>
+      <div class="block-name">貼圖</div>
+    </div>
+
+    <!-- FY26 SS 創作者清單 -->
+    <div class="accordion" onclick="toggle(this)">
+      <div class="acc-header">
+        <span class="badge b-yellow">創作者</span>
+        <span class="acc-title-text">FY26 SS 創作者清單更新</span>
+        <span class="badge b-blue">新上線</span>
+        <div class="acc-arrow">▾</div>
+      </div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <div class="card">
+          <div class="card-label">什麼更新</div>
+          <div class="card-body">FY26 起改由 <strong>LINE Sticker team</strong> 統一媒合創作者。若廣告主有興趣諮詢創作者檔期與報價，可參考 Sales Kit P.28 說明流程。</div>
+          <div class="warn">⚠️ 提案前確認 P.28 流程，請勿直接聯繫創作者</div>
+        </div>
+        <img src="https://lh3.googleusercontent.com/d/1YKGrnjCO5hyYLeBTTydP1Y5RklQZogzb" alt="FY26 SS 創作者清單" class="section-img">
+        <a href="https://workers-hub.box.com/s/4rwgf31ps3edpi5t7df082mdqxezq9no" class="sk-btn" target="_blank">📎 查看 FY26 SS 創作者清單 Sales Kit</a>
+      </div></div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-text">
+      完整資料請至 Google 雲端下載<br>有問題歡迎隨時聯繫媒體部 🙌
+    </div>
+    <a class="footer-link" href="https://drive.google.com/drive/folders/1gdXkXnfJjQvmVBn1kVxNEnmN_t_xoXyI" target="_blank">前往媒體更新資料夾 →</a>
+  </div>
+
+</div>
+
+<script>
+  function toggle(el) {
+    el.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
